@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Configurazione gestione, Gallo Pizzeria</title>
+<link rel="icon" href="immagini/logo.svg">
+<link rel="stylesheet" href="stile/caratteri.css">
+<link rel="stylesheet" href="stile/gestione.css">
+<style>main{max-width:620px}main ol{margin:12px 0 20px;padding-left:1.4em;display:grid;gap:6px}form{display:grid;gap:14px}form label{display:block;font-weight:700}form input{margin-top:4px;font-weight:400}.fatto{border:2px solid var(--basilico);border-radius:8px;padding:16px;margin-top:20px}</style>
+</head>
+<body>
+<header><div class="dentro"><img src="immagini/logo.svg" alt="" width="52" height="52"><h1>Configurazione della gestione</h1></div></header>
+<main class="dentro">
+  <p class="aiuto">Solo per chi gestisce il sito, da fare una volta (e quando la chiave scade).</p>
+  <ol>
+    <li>Su GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+    <li><b>Repository access</b>: <i>Only select repositories</i>, scegli solo questo repository.</li>
+    <li><b>Permissions → Contents</b>: <i>Read and write</i>. Scadenza: la più lunga disponibile.</li>
+    <li>Incolla qui la chiave e scegli la password che useranno i proprietari.</li>
+  </ol>
+  <form id="f">
+    <label>Utente o organizzazione GitHub<input id="owner" autocomplete="off" required></label>
+    <label>Repository<input id="repo" autocomplete="off" required></label>
+    <label>Branch<input id="branch" value="main" required></label>
+    <label>Chiave GitHub (token)<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+    <label>Password per i proprietari, almeno 8 caratteri<input id="p1" type="password" autocomplete="new-password" required></label>
+    <label>Ripeti la password<input id="p2" type="password" autocomplete="new-password" required></label>
+    <p class="aiuto">La chiave viene salvata sul sito cifrata con questa password: senza password non serve a nulla. Scegli una password non banale.</p>
+    <button class="pieno" id="go" type="submit">Configura la gestione</button>
+    <p class="errore" id="msg" role="alert"></p>
+  </form>
+  <div class="fatto" id="fatto" hidden><p><b>Fatto.</b> Tra 1-2 minuti i proprietari possono entrare da <a href="gestione.html">gestione.html</a> con la password scelta.</p></div>
+</main>
+<script src="dati/github.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const h = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (h) { $('owner').value = h[1]; $('repo').value = location.pathname.split('/').filter(Boolean)[0] || ''; }
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const err = t => { $('msg').textContent = t; $('go').disabled = false; };
+    const r = { owner: $('owner').value.trim(), repo: $('repo').value.trim(), branch: $('branch').value.trim() || 'main', token: $('token').value.trim() };
+    if ($('p1').value.length < 8) return err('La password deve avere almeno 8 caratteri.');
+    if ($('p1').value !== $('p2').value) return err('Le due password non coincidono.');
+    $('go').disabled = true; $('msg').textContent = '';
+    try { await Sito.leggi(r, 'dati/menu.json'); }
+    catch (x) { return err(x.status === 401 ? 'Chiave non valida.' : x.status === 404 ? 'Non trovo dati/menu.json: controlla utente, repository e branch, e che la chiave abbia accesso a questo repository.' : x.message); }
+    try {
+      const conf = { owner: r.owner, repo: r.repo, branch: r.branch, cifrato: await Sito.cifra(r.token, $('p1').value) };
+      const testo = '/* Creato da setup.html: non modificarlo a mano. */\nwindow.MENU_CONFIG = ' + JSON.stringify(conf, null, 1) + ';\n';
+      await Sito.scrivi(r, 'dati/config.js', Sito.testo64(testo), await Sito.sha(r, 'dati/config.js'), 'Configurazione della gestione');
+    } catch (x) { return err(x.status === 403 || x.status === 404 ? 'La chiave può leggere ma non scrivere: imposta Contents su Read and write.' : x.message); }
+    $('f').hidden = true; $('fatto').hidden = false;
+  };
+}
+</script>
+</body>
+</html>

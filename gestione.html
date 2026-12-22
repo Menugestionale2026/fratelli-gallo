@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestione menù, Gallo Pizzeria</title>
+<link rel="icon" href="immagini/logo.svg">
+<link rel="stylesheet" href="stile/caratteri.css">
+<link rel="stylesheet" href="stile/gestione.css">
+</head>
+<body>
+<div class="accesso" id="accesso"><form class="dentro" id="f-accesso">
+  <img src="immagini/logo.svg" alt="" width="88" height="88">
+  <h1>Gestione menù</h1>
+  <label>Password<input id="a-pw" type="password" autocomplete="current-password" required></label>
+  <label class="spunta"><input type="checkbox" id="a-resta" checked> Resta collegato su questo dispositivo</label>
+  <button class="pieno" type="submit" id="a-entra">Entra</button>
+  <p class="errore" id="a-err" role="alert"></p>
+</form></div>
+<header>
+  <div class="dentro">
+    <img src="immagini/logo.svg" alt="" width="52" height="52">
+    <h1>Gestione menù</h1>
+    <a href="./" target="_blank">Vedi il menù</a><button type="button" class="esci" id="esci">Esci</button>
+  </div>
+</header>
+<nav aria-label="Parti della gestione"><div class="dentro" id="schede"></div></nav>
+<main class="dentro" id="corpo"></main>
+<div class="salva" id="salva"><div class="dentro">
+  <p id="stato" role="status"></p>
+  <button type="button" class="leggero" id="b-annulla">Annulla modifiche</button>
+  <button type="button" class="pieno" id="b-salva">Salva modifiche</button>
+</div></div>
+<div id="avviso" class="avviso" role="status" hidden><span></span><button type="button" hidden>Ripristina</button></div>
+
+<dialog id="editor" aria-labelledby="e-tit"><form id="e-form" novalidate>
+  <h2 id="e-tit"></h2>
+  <div class="e-foto">
+    <div class="riquadro"><img id="e-img" alt=""><span id="e-no">Nessuna foto</span></div>
+    <div>
+      <label class="bottone pieno">Cambia foto<input type="file" id="e-file" accept="image/*"></label>
+      <button type="button" class="leggero" id="e-togli">Togli la foto</button>
+      <p class="aiuto">Va bene anche una foto scattata ora con il telefono. Viene ritagliata quadrata al centro.</p>
+      <p class="errore" id="e-ferr" role="alert"></p>
+    </div>
+  </div>
+  <label>Nome<input id="e-nome" required maxlength="60"></label>
+  <label>Ingredienti<textarea id="e-ingr" rows="3" maxlength="400"></textarea></label>
+  <label>Sezione<select id="e-cat"></select></label>
+  <div class="due"><label><span id="e-l1"></span><input id="e-p1" inputmode="decimal" placeholder="n.d."></label><label id="e-w2"><span id="e-l2"></span><input id="e-p2" inputmode="decimal" placeholder="n.d."></label>
+  <label id="e-wp">Scritta prima del prezzo<input id="e-pre" placeholder="es. al pezzo" maxlength="30"></label></div>
+  <label>Allergeni<input id="e-all" placeholder="es. 1-7" maxlength="200" aria-describedby="e-all-a"></label>
+  <p class="aiuto" id="e-all-a">Scrivi i numeri separati da un trattino: 1 glutine, 2 crostacei, 3 uova, 4 pesce, 5 arachidi, 6 soia, 7 latte, 8 frutta a guscio, 9 sedano, 10 senape, 11 sesamo, 12 solfiti, 13 lupini, 14 molluschi.</p>
+  <label class="spunta"><input type="checkbox" id="e-sur"> Con materia prima surgelata (*)</label>
+  <p class="errore" id="e-err" role="alert"></p>
+  <div class="azioni"><button type="button" class="elimina" id="e-del">Elimina piatto</button><button type="button" class="leggero" id="e-esci">Annulla</button><button type="submit" class="pieno">Conferma</button></div>
+</form></dialog>
+<script src="dati/config.js"></script>
+<script src="dati/github.js"></script>
+<script src="dati/archivio.js"></script>
+<script src="stile/gestione.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+/* Viene sostituito da setup.html quando si configura la gestione. */

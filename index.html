@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallo Pizzeria, il menù</title>
+<meta name="description" content="Il menù di Gallo Pizzeria con le foto di ogni piatto.">
+<meta name="theme-color" content="#b61e22">
+<link rel="icon" href="immagini/logo.svg">
+<link rel="stylesheet" href="stile/caratteri.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="stile/menu.css">
+</head>
+<body>
+<header class="apertura">
+  <div class="dentro">
+    <img class="logo" src="immagini/logo.svg" alt="F.lli Gallo Pizzeria" width="96" height="96">
+    <h1 id="titolo"></h1>
+    <p class="invito">Tocca un piatto per vedere la foto.</p>
+    <div class="consegna" id="consegna"></div>
+  </div>
+</header>
+<nav class="barra" aria-label="Sezioni del menù">
+  <div class="dentro">
+    <div class="voci" id="voci"></div>
+    <label class="cerca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input id="cerca" type="search" placeholder="Cerca un ingrediente" aria-label="Cerca un piatto o un ingrediente" autocomplete="off"></label>
+  </div>
+</nav>
+<main class="dentro" id="menu"></main>
+<p class="vuoto dentro" id="vuoto" hidden><span></span> <button type="button">Mostra tutto il menù</button></p>
+<footer><div class="dentro" id="piede"></div></footer>
+
+<dialog id="scheda" aria-labelledby="s-nome">
+  <div class="foto"><img id="s-foto" alt=""><div class="senza" id="s-senza">Foto in arrivo</div></div>
+  <div class="testo">
+    <div aria-live="polite">
+      <h2 id="s-nome"></h2>
+      <p id="s-ingr"></p>
+      <p class="allergeni" id="s-all"></p>
+      <dl id="s-prezzi"></dl>
+      <p class="nota" id="s-nota"></p>
+    </div>
+    <div class="passi">
+      <button type="button" id="prima" aria-label="Piatto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
+      <button type="button" id="dopo" aria-label="Piatto successivo"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <button type="button" class="chiudi" id="chiudi" autofocus aria-label="Chiudi la foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+<script defer src="dati/archivio.js"></script>
+<script defer src="stile/menu.js"></script>
+</body>
+</html>
