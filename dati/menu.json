@@ -1,5 +1,5 @@
 {
- "aggiornato": 1797952789345,
+ "aggiornato": 1797952806274,
  "locale": {
   "nome": "Gallo Pizzeria",
   "titolo": "Il nostro menù",
@@ -88,7 +88,7 @@
      "id": "marinara",
      "nome": "Marinara",
      "ingredienti": "pomodoro S. Marzano, origano, olio evo",
-     "prezzo": 6.1,
+     "prezzo": 6,
      "maxi": 11,
      "prefisso": "",
      "allergeni": "1",
