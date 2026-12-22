@@ -172,13 +172,13 @@
     $('accesso').hidden = true; disegna();
   }
   await new Promise(fatto => {
-    const err = t => { $('a-err').textContent = t; $('a-entra').disabled = false; };
+    const err = t => { $('a-err').textContent = t; $('a-entra').disabled = false; $('a-entra').textContent = 'Entra'; };
     if (!C) { err('Il pannello non è ancora configurato: chi gestisce il sito deve aprire setup.html.'); $('a-entra').disabled = true; return; }
     let ricordato = null; try { ricordato = localStorage.getItem(CHIAVE); } catch (_) {}
     if (ricordato) avvia(ricordato).then(fatto, e => { try { localStorage.removeItem(CHIAVE); } catch (_) {} err(e.message); });
     else $('a-pw').focus();
     $('f-accesso').onsubmit = async e => {
-      e.preventDefault(); $('a-entra').disabled = true; $('a-err').textContent = '';
+      e.preventDefault(); $('a-entra').disabled = true; $('a-err').textContent = ''; $('a-entra').textContent = 'Verifica in corso…';
       let token;
       try { token = await Sito.decifra(C.cifrato, $('a-pw').value); } catch (_) { return err('Password sbagliata. Riprova.'); }
       try { await avvia(token); } catch (e) { return err(e.message); }

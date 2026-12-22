@@ -56,9 +56,13 @@
   <p class="errore" id="e-err" role="alert"></p>
   <div class="azioni"><button type="button" class="elimina" id="e-del">Elimina piatto</button><button type="button" class="leggero" id="e-esci">Annulla</button><button type="submit" class="pieno">Conferma</button></div>
 </form></dialog>
-<script src="dati/config.js"></script>
 <script src="dati/github.js"></script>
 <script src="dati/archivio.js"></script>
-<script src="stile/gestione.js"></script>
+<script>
+/* La configurazione si legge sempre fresca, mai da una copia vecchia salvata dal browser */
+{ const s = document.createElement('script'); s.src = 'dati/config.js?t=' + Date.now();
+  s.onload = s.onerror = () => { const g = document.createElement('script'); g.src = 'stile/gestione.js?t=' + Date.now(); document.body.append(g); };
+  document.body.append(s); }
+</script>
 </body>
 </html>
